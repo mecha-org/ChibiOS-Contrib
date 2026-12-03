@@ -221,14 +221,16 @@ void pwm_lld_start(PWMDriver *pwmp) {
       break;
     }
   }
+  /* Configure period. While the counter is enabled, MOD is only updated when
+     the counter changes from MOD to zero, so it is written before the counter
+     is enabled, otherwise the first period would use the previous MOD.*/
+  pwmp->tpm->MOD = pwmp->period - 1;
   /* Set prescaler and clock mode.
      This also sets the following:
           CPWM up-counting mode
           Timer overflow interrupt disabled
           DMA disabled.*/
   pwmp->tpm->SC = TPMx_SC_CMOD_LPTPM_CLK | i;
-  /* Configure period.*/
-  pwmp->tpm->MOD = pwmp->period - 1;
 }
 
 /**

@@ -1002,6 +1002,10 @@ typedef struct
 #define TPMx_SC_PS_MASK               ((uint32_t)((uint32_t)0x7 << TPMx_SC_PS_SHIFT))
 #define TPMx_SC_PS(x)                 ((uint32_t)(((uint32_t)(x) << TPMx_SC_PS_SHIFT) & TPMx_SC_PS_MASK))
 
+#define TPMx_SC_CMOD_DISABLE          TPMx_SC_CMOD(0)
+#define TPMx_SC_CMOD_LPTPM_CLK        TPMx_SC_CMOD(1)
+#define TPMx_SC_CMOD_LPTPM_EXTCLK     TPMx_SC_CMOD(2)
+
 /**********  Bits definition for TPMx_CNT register  **************/
 #define TPMx_CNT_COUNT_SHIFT          0                  /*!< Counter Value */
 #define TPMx_CNT_COUNT_MASK           ((uint32_t)((uint32_t)0xFFFF << TPMx_CNT_COUNT_SHIFT))

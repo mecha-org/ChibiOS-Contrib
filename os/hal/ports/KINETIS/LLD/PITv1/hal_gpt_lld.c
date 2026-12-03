@@ -231,7 +231,7 @@ void gpt_lld_start(GPTDriver *gptp) {
   if (gptp->state == GPT_STOP) {
     /* Clock activation.*/
     SIM->SCGC6 |= SIM_SCGC6_PIT;
-    gptp->clock = KINETIS_SYSCLK_FREQUENCY;
+    gptp->clock = KINETIS_BUSCLK_FREQUENCY;
 
 #if !KINETIS_HAS_PIT_COMMON_IRQ
 
@@ -267,7 +267,10 @@ void gpt_lld_start(GPTDriver *gptp) {
   osalDbgAssert(((uint32_t)(psc + 1) * gptp->config->frequency) == gptp->clock,
                 "invalid frequency");
 
-  /* Enable the PIT */
+  /* Enable the PIT. Reading PIT_MCR first ensures that the write is at least
+     two bus clocks after the clock gate was enabled, otherwise the write can
+     be ignored (ERR007914 of the MCX C4x).*/
+  (void)PIT->MCR;
   PIT->MCR = 0;
 }
 

@@ -155,6 +155,11 @@ void kl2x_clock_init(void) {
   while( (MCG->S & MCG_S_CLKST_MASK) != MCG_S_CLKST_HIRC )
     ;
 
+  /* The TPM counter clock is disabled out of reset (SIM_SOPT2[TPMSRC] = 00).
+     Select IRC48M, which is the system clock in HIRC mode, as the PWM driver
+     assumes.*/
+  SIM->SOPT2 = (SIM->SOPT2 & ~SIM_SOPT2_TPMSRC_MASK) | SIM_SOPT2_TPMSRC(1);
+
 #elif KINETIS_MCGLITE_MODE == KINETIS_MCGLITE_MODE_EXT
   /* Assuming we have an external crystal, frequency
    * specified with KINETIS_XTAL_FREQUENCY.
