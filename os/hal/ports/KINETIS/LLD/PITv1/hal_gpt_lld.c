@@ -70,9 +70,8 @@ GPTDriver GPTD4;
 /* Driver local variables and types.                                         */
 /*===========================================================================*/
 
-#if KINETIS_HAS_PIT_COMMON_IRQ
+/* Started channels, the PIT clock is gated when the last one is stopped.*/
 static uint8_t active_channels = 0;
-#endif /* KINETIS_HAS_PIT_COMMON_IRQ */
 
 /*===========================================================================*/
 /* Driver local functions.                                                   */
@@ -258,8 +257,8 @@ void gpt_lld_start(GPTDriver *gptp) {
 
 #else /* !KINETIS_HAS_PIT_COMMON_IRQ */
     nvicEnableVector(PIT_IRQn, KINETIS_GPT_PIT_IRQ_PRIORITY);
-    active_channels++;
 #endif /* !KINETIS_HAS_PIT_COMMON_IRQ */
+    active_channels++;
   }
 
   /* Prescaler value calculation.*/
@@ -284,8 +283,6 @@ void gpt_lld_start(GPTDriver *gptp) {
 void gpt_lld_stop(GPTDriver *gptp) {
 
   if (gptp->state == GPT_READY) {
-    SIM->SCGC6 &= ~SIM_SCGC6_PIT;
-
     /* Disable the channel */
     gptp->channel->TCTRL = 0;
 
@@ -315,10 +312,17 @@ void gpt_lld_stop(GPTDriver *gptp) {
     }
 #endif
 
-#else /* !KINETIS_HAS_PIT_COMMON_IRQ */
-    if(--active_channels == 0)
-      nvicDisableVector(PIT_IRQn);
 #endif /* !KINETIS_HAS_PIT_COMMON_IRQ */
+
+    /* The PIT clock is shared by the channels, so it is gated only when the
+       last one is stopped, after the channel is disabled: an access to a
+       module with a gated clock is a bus error.*/
+    if (--active_channels == 0) {
+#if KINETIS_HAS_PIT_COMMON_IRQ
+      nvicDisableVector(PIT_IRQn);
+#endif /* KINETIS_HAS_PIT_COMMON_IRQ */
+      SIM->SCGC6 &= ~SIM_SCGC6_PIT;
+    }
   }
 }
 

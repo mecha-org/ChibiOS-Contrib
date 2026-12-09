@@ -244,6 +244,11 @@ void pwm_lld_stop(PWMDriver *pwmp) {
 
   /* If in ready state then disables the PWM clock.*/
   if (pwmp->state == PWM_READY) {
+    /* Disable LPTPM counter. This is done before the clock is gated, an
+       access to a module with a gated clock is a bus error.*/
+    pwmp->tpm->SC = 0;
+    pwmp->tpm->MOD = 0;
+
 #if KINETIS_PWM_USE_TPM0
     if (&PWMD1 == pwmp) {
       SIM->SCGC6 &= ~SIM_SCGC6_TPM0;
@@ -264,9 +269,6 @@ void pwm_lld_stop(PWMDriver *pwmp) {
       nvicDisableVector(TPM2_IRQn);
     }
 #endif
-    /* Disable LPTPM counter.*/
-    pwmp->tpm->SC = 0;
-    pwmp->tpm->MOD = 0;
   }
 }
 

@@ -170,7 +170,7 @@
 
 /* DAC attributes.*/
 #define KINETIS_HAS_DAC0            TRUE
-#define KINTEIS_DAC0_IRQ_VECTOR     Vector184
+#define KINETIS_DAC0_IRQ_VECTOR     Vector184
 
 /* DMA attributes.*/
 #define KINETIS_DMA0_IRQ_VECTOR     Vector40

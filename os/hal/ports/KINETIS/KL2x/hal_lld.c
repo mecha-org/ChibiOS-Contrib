@@ -218,6 +218,14 @@ void kl2x_clock_init(void) {
 #error Unimplemented KINETIS_MCGLITE_MODE
 #endif /* KINETIS_MCGLITE_MODE */
 
+  /* OUTDIV1 is loaded from FTFA_FOPT[LPBOOT] at reset, so the dividers are
+   * set here as in the full MCG modes:
+   * OUTDIV1 (divider for core/system and bus/flash clock)
+   * OUTDIV4 (additional divider for bus/flash clock) */
+  SIM->CLKDIV1 =
+          SIM_CLKDIV1_OUTDIV1(KINETIS_CLKDIV1_OUTDIV1-1) |
+          SIM_CLKDIV1_OUTDIV4(KINETIS_CLKDIV1_OUTDIV4-1);
+
 #else /* KINETIS_HAS_MCG_LITE */
 /* MCU has full blown MCG */
 
