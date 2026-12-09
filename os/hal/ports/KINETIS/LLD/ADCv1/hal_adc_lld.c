@@ -191,14 +191,16 @@ void adc_lld_stop(ADCDriver *adcp) {
 
   /* If in ready state then disables the ADC clock.*/
   if (adcp->state == ADC_READY) {
-    SIM->SCGC6 &= ~SIM_SCGC6_ADC0;
-
 #if KINETIS_ADC_USE_ADC0
     if (&ADCD1 == adcp) {
       /* Disable Interrupt, Disable Channel */
       adcp->adc->SC1A = ADCx_SC1n_ADCH(ADCx_SC1n_ADCH_DISABLED);
     }
 #endif
+
+    /* The clock is gated after the ADC is disabled, an access to a module
+       with a gated clock is a bus error.*/
+    SIM->SCGC6 &= ~SIM_SCGC6_ADC0;
   }
 }
 
