@@ -122,7 +122,7 @@
 
 /* DAC attributes.*/
 #define KINETIS_HAS_DAC0            TRUE
-#define KINTEIS_DAC0_IRQ_VECTOR     VectorA4
+#define KINETIS_DAC0_IRQ_VECTOR     VectorA4
 
 /* EXT attributes.*/
 #define KINETIS_PORTA_IRQ_VECTOR    VectorB8
@@ -153,7 +153,7 @@
 
 /* DAC attributes.*/
 #define KINETIS_HAS_DAC0            TRUE
-#define KINTEIS_DAC0_IRQ_VECTOR     VectorA4
+#define KINETIS_DAC0_IRQ_VECTOR     VectorA4
 
 /* EXT attributes.*/
 #define KINETIS_PORTA_IRQ_VECTOR    VectorB8
@@ -211,7 +211,7 @@
 
 /* DAC attributes.*/
 #define KINETIS_HAS_DAC0            TRUE
-#define KINTEIS_DAC0_IRQ_VECTOR     VectorA4
+#define KINETIS_DAC0_IRQ_VECTOR     VectorA4
 
 /* EXT attributes.*/
 #define KINETIS_PORTA_IRQ_VECTOR    VectorB8
